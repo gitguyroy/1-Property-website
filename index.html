@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Homestead Connect: property help in Kolkata</title>
+<meta name="claude:search" content="A one-page real estate website for Kolkata. Visitors send a request to buy, sell, rent or co-live, read short property law lessons, and estimate stamp duty and home loan EMI. Clean, Figma-like design with light and dark mode.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style type="text/tailwindcss">
+:root{--bg:#fff;--soft:#f5f5f5;--ink:#1e1e1e;--mut:#626262;--line:#e4e4e4;--blue:#0a6fd1;--tint:#e8f4ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1e1e1e;--soft:#2c2c2c;--ink:#f5f5f5;--mut:#b8b8b8;--line:#444;--blue:#0a6fd1;--tint:#17344f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1e1e1e;--soft:#2c2c2c;--ink:#f5f5f5;--mut:#b8b8b8;--line:#444;--tint:#17344f;color-scheme:dark}
+html{@apply scroll-smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 100px)}
+body{@apply bg-[var(--bg)] text-[var(--ink)] text-[15px] leading-relaxed;font-family:Inter,system-ui,sans-serif}
+ul{@apply list-disc pl-5}footer a{@apply underline}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+header{@apply sticky z-10 bg-[var(--bg)] border-b border-[var(--line)];top:env(safe-area-inset-top,0px)}
+.w{@apply max-w-5xl mx-auto px-5}
+header .w{@apply flex flex-wrap items-center justify-between gap-2 py-2.5}
+nav{@apply flex items-center gap-4 font-medium}
+section{@apply py-14 border-b border-[var(--line)]}
+h1{@apply text-4xl md:text-6xl font-bold leading-tight tracking-tight max-w-[14ch]}
+h2{@apply text-3xl font-semibold tracking-tight mb-2}h3{@apply text-lg font-semibold mt-5 mb-2}
+p{@apply my-2 text-[var(--mut)]}
+.hero{background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/18px 18px}
+.frame{@apply inline-block relative border-2 border-[var(--blue)] px-6 py-5 bg-[var(--bg)]}
+.frame i{@apply absolute w-2.5 h-2.5 bg-[var(--bg)] border-2 border-[var(--blue)]}
+i:nth-of-type(1){@apply -left-1.5 -top-1.5}i:nth-of-type(2){@apply -right-1.5 -top-1.5}i:nth-of-type(3){@apply -left-1.5 -bottom-1.5}i:nth-of-type(4){@apply -right-1.5 -bottom-1.5}
+button,.btn{@apply inline-block text-sm font-semibold border border-[var(--line)] rounded-lg px-4 py-2.5 cursor-pointer}
+.p{@apply bg-[var(--blue)] border-[var(--blue)] text-white}
+input,select,textarea{@apply w-full rounded-lg bg-[var(--soft)] px-3 py-2}
+:focus-visible{@apply outline outline-2 outline-offset-2 outline-[var(--blue)]}
+.g{@apply grid items-start gap-3 mt-3;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+label{@apply block text-[13px] font-medium}
+.pick{@apply flex flex-wrap gap-2 mt-3}
+.pick label,.chk label{@apply flex items-center gap-2 border border-[var(--line)] rounded-lg px-3.5 py-2 cursor-pointer}
+.pick label:has(:checked),.chk label:has(:checked),button[aria-pressed=true]{@apply bg-[var(--tint)] border-[var(--blue)]}
+.pick input,.chk input,#agree input{@apply w-auto;accent-color:var(--blue)}
+.chk{@apply flex flex-wrap gap-2 mt-1.5}
+.two{@apply grid grid-cols-1 gap-6 mt-4 md:grid-cols-[1fr_2fr]}
+#list{@apply grid gap-1.5 content-start}#list button{@apply text-left}
+.box{@apply border border-[var(--line)] rounded-xl p-5}
+.note{@apply bg-[var(--tint)] text-[var(--ink)] rounded-lg p-3}
+.r{@apply flex justify-between border-b border-[var(--line)] py-2}
+[hidden]{@apply !hidden}
+@media(prefers-reduced-motion:reduce){html{@apply scroll-auto}}
+:root{--blue:#6236ff;--tint:#d7ff3f}
+h1,h2,header b{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800}
+header{@apply border-b-[3px] border-[#111]}header b{@apply text-xl}
+h1{@apply text-5xl md:text-7xl leading-none uppercase}
+.hero{@apply text-white py-16;background:#6236ff}.hero p{@apply text-white text-lg font-medium !bg-transparent}
+.frame{@apply bg-[#d7ff3f] text-[#111] border-[3px] border-[#111] -rotate-1;box-shadow:8px 8px 0 #111}
+.frame i{@apply bg-white border-[#111]}
+.tags{@apply flex flex-wrap gap-3 mb-8}.tags span{@apply rounded-full border-[3px] border-[#111] bg-white text-[#111] px-4 py-1 font-bold rotate-2}.tags span:nth-child(even){@apply bg-[#ff8fd0] -rotate-3}
+#enquire{background:#ff8fd0}#learn{background:#d7ff3f}#calc{background:#57d9ff}
+section:not(.hero){@apply border-b-[3px] border-[#111]}
+section:not(.hero)>.w{@apply bg-[var(--bg)] text-[var(--ink)] border-[3px] border-[#111] rounded-3xl p-5 md:p-8;width:calc(100% - 28px);box-shadow:8px 8px 0 #111}
+button,.btn,.pick label,.chk label,input,select,textarea,.box,.note{@apply border-2 border-[#111]}
+button,.btn,.pick label,.chk label{@apply rounded-full font-bold}
+button,.btn{box-shadow:3px 3px 0 #111;transition:transform .1s,box-shadow .1s}
+button:active,.btn:active{box-shadow:none;transform:translate(3px,3px)}
+.btn{@apply bg-white text-[#111]}.btn.p{@apply bg-[#d7ff3f] text-[#111] border-[#111]}form button.p{@apply bg-[#6236ff] text-white}
+.pick label:has(:checked),.chk label:has(:checked),button[aria-pressed=true]{@apply bg-[#d7ff3f] text-[#111] border-[#111]}
+input,select,textarea{@apply rounded-xl}
+.box{@apply rounded-2xl}.note{@apply bg-[#ffe45c] text-[#111]}
+</style></head><body>
+<header><div class="w"><b>⌂ Homestead Connect</b><nav><a href="#enquire">Enquire</a><a href="#learn">Learn</a><a href="#calc">Calculate</a><button id="th" aria-label="Switch light or dark mode">◐</button></nav></div></header>
+
+<section class="hero"><div class="w"><div class="tags"><span>🏠 Buy or sell</span><span>🔑 Rent</span><span>🛋️ Co-live</span></div><div class="frame"><i></i><i></i><i></i><i></i><h1>Find your space. No cap.</h1></div>
+<p style="max-width:52ch;background:var(--bg);margin:20px 0">Flat, flatmate or first home in Kolkata? Tell us what you need, and learn your rights before you sign.</p>
+<a class="btn p" href="#enquire">Send a request</a> <a class="btn" href="#learn">Read the lessons</a></div></section>
+
+<section id="enquire"><form class="w" id="f"><h2>What do you need?</h2>
+<div class="pick" id="need"></div>
+<div id="rest" hidden>
+<div class="pick" id="side"></div>
+<div class="pick" id="kind"></div>
+<div id="more">
+<h3>Property details</h3><div class="g">
+<label>City<input name="city" required value="Kolkata"></label>
+<label>Locality<input name="loc" data-req="offer"></label>
+<label><span id="tl">Property type</span><select name="ptype" data-req="offer"></select></label>
+<label data-s="std">Size in sq ft (minimum, if searching)<input name="size" type="number" min="0"></label>
+<label data-s="res">Bedrooms<input name="beds" type="number" min="0"></label>
+<label><span id="pl"></span><input name="price" type="number" min="0" required></label>
+<label data-s="dep">Security deposit (₹)<input name="deposit" type="number" min="0"></label>
+<label data-s="date">Available from or move-in date<input name="date" type="date"></label>
+<label>Furnishing<select name="furn"><option>Not specified</option><option>Unfurnished</option><option>Semi-furnished</option><option>Furnished</option></select></label>
+</div>
+<h3>Amenities</h3><div class="chk" id="am"></div>
+<div data-s="co"><h3>Co-living</h3><div class="g" data-s="coo"><label>Rooms available<input name="rooms" type="number" min="1"></label><label>Room type<select name="rtype"><option>Private room</option><option>Shared room</option><option>Both</option></select></label></div>
+<div data-s="coo"><p>Included in the rent</p><div class="chk" id="ut"></div><label style="margin-top:12px">House rules and community<textarea name="rules" rows="2"></textarea></label></div></div>
+<label style="margin-top:12px">Anything else?<textarea name="desc" rows="3"></textarea></label>
+<h3>Your details</h3><div class="g"><label>Name<input name="fname" required autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required pattern="[0-9+ \-]{8,15}" autocomplete="tel"></label></div>
+<label id="agree" style="margin:14px 0"><input type="checkbox" name="consent" required> I agree to be called about this request. If I’m listing a property, you may advertise it.</label>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<div id="ts"></div><button class="p">Send request</button> <button type="button" id="draft">Save draft</button></div></div>
+<p id="msg" role="status"></p></form></section>
+
+<section id="learn"><div class="w"><h2>Learn before you sign</h2><p id="prog"></p><div class="pick" id="tabs"></div><div class="two"><div id="list"></div><article class="box" id="les"></article></div></div></section>
+
+<section id="calc"><div class="w"><h2>Estimate your costs</h2><p>Rates can change. Confirm them at wbregistration.gov.in.</p><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
+<div class="box"><h3 style="margin-top:0">Buying costs</h3><label>Property value (₹)<input id="pr" type="number" min="0" value="6000000"></label><div class="g"><label>Stamp duty %<input id="sd" type="number" min="0" step="0.5"></label><label>Registration %<input id="rg" type="number" min="0" step="0.5" value="1"></label></div><div id="o1"></div><p>Stamp duty fills in the urban rate: 6% up to ₹1 crore, 7% above. Edit it for rural areas.</p></div>
+<div class="box"><h3 style="margin-top:0">Home loan EMI</h3><label>Loan amount (₹)<input id="ln" type="number" min="0" value="4500000"></label><div class="g"><label>Example rate %<input id="ir" type="number" min="0" step="0.1" value="8.5"></label><label>Years<input id="yr" type="number" min="1" value="20"></label></div><div id="o2"></div></div></div></div></section>
+
+<footer class="w" style="padding-block:32px"><p>General education, not legal, tax or financial advice. Check with official sources and a qualified professional.</p><p><a href="https://rera.wb.gov.in" target="_blank" rel="noopener">WBRERA</a> · <a href="https://wbregistration.gov.in" target="_blank" rel="noopener">Registration</a> · <a href="https://banglarbhumi.gov.in" target="_blank" rel="noopener">Land records</a></p><p>Prototype. hello@homesteadconnect.example, +91 00000 00000</p></footer>
+<script>
+const SHEET_URL=''; // paste your Google Apps Script web app URL
+const $=i=>document.getElementById(i),f=$('f');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const pick=(n,a)=>a.map(([v,t])=>`<label><input type="radio" name="${n}" value="${v}" required>${t}</label>`).join('');
+const chk=(n,a)=>a.map(t=>`<label><input type="checkbox" name="${n}" value="${t}">${t}</label>`).join('');
+$('need').innerHTML=pick('need',[['buy','Buy'],['sell','Sell'],['rent','Rent'],['co','Co-living']]);
+$('kind').innerHTML=pick('kind',[['res','Residential'],['com','Commercial']]);
+$('ut').innerHTML=chk('ut',['Wifi','Electricity','Water','Cleaning']);
+let last='';
+function update(){
+ const E=f.elements,need=E.need.value,co=need=='co',ask=need=='rent'||co;
+ if(need!=last){last=need;$('side').innerHTML=ask?pick('side',[['offer',co?'I have a room':'I have a place to rent out'],['look',co?'I need a room':'I need a place']]):'';if(need&&!E.kind.value)E.kind.value='res'}
+ const side=need=='buy'?'look':need=='sell'?'offer':f.querySelector('[name=side]:checked')?.value,kind=co?'res':E.kind.value;
+ $('rest').hidden=!need;$('kind').hidden=co;$('more').hidden=!side;
+ const show={std:!co,res:!co&&kind=='res',dep:ask&&side=='offer',date:need!='sell'&&need!='buy',co,coo:side=='offer'};
+ f.querySelectorAll('[data-s]').forEach(e=>e.hidden=!show[e.dataset.s]);
+ const types=co&&side=='look'?['Private room','Shared room']:kind=='com'?['Office','Shop','Warehouse']:['Apartment','House/Villa'],cur=E.ptype.value;
+ $('tl').textContent=co&&side=='look'?'Room type':'Property type';
+ E.ptype.innerHTML=`<option value="">${side=='look'?'Any':'Select'}</option>`+types.map(t=>`<option>${t}</option>`).join('');if(types.includes(cur))E.ptype.value=cur;
+ $('pl').textContent=side=='look'?(need=='buy'?'Budget up to (₹)':'Monthly budget (₹)'):need=='sell'?'Asking price (₹)':co?'Rent per room (₹)':'Monthly rent (₹)';
+ if($('am').dataset.k!=kind){$('am').dataset.k=kind;$('am').innerHTML=chk('am',['Parking','Lift','Power backup','Security','AC',...(kind=='com'?['Washroom','Pantry']:['Gym','Swimming pool'])])}
+ E.loc.required=E.ptype.required=side=='offer';
+ f.querySelectorAll('#more input,#more select,#more textarea').forEach(c=>c.disabled=!!c.closest('[hidden]'));
+}
+f.onchange=update;
+$('draft').onclick=()=>{const d=[...new FormData(f)].filter(x=>x[0]!='consent');$('msg').textContent=store.set('hc-draft',d)?'Draft saved in this browser.':'The draft couldn’t be saved. Check your browser’s storage setting.'};
+const d=store.get('hc-draft');
+if(d)for(let pass=0;pass<2;pass++){for(const [k,v] of d)for(const e of f.querySelectorAll(`[name="${k}"]`)){if(e.type=='radio'||e.type=='checkbox'){if(e.value==v)e.checked=true}else e.value=v}update()}else update();
+f.onsubmit=async e=>{e.preventDefault();
+ if(!SHEET_URL){$('msg').textContent='Your details are complete, but sending isn’t set up yet.';return}
+ const b=new URLSearchParams(new FormData(f));if(b.get('website'))return;
+ try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:b});f.reset();update();$('msg').textContent='Request sent. We’ll call you.'}catch(x){$('msg').textContent='The request didn’t send. Please call us.'}};
+
+const P={Buying:[
+['Check the title','Ask for every deed in the chain, ideally 30 years.|Get an encumbrance search for mortgages or disputes.|Match the seller’s name with tax or land records.','A seller who can’t show earlier deeds.'],
+['Check RERA','Projects over 500 sq m or 8 apartments must register with WBRERA.|Flats are sold by carpet area.|The promoter answers for structural defects for 5 years.','A project with no RERA number.'],
+['Agreement and registration','Sign an agreement for sale, then register the sale deed.|Duty is paid on the higher of deed or market value.|Then apply for mutation.','Under-stating the deed value.']],
+Selling:[
+['Get papers ready','Gather deeds, mutation and tax receipts.|All co-owners and heirs must sign.|Close any mortgage and collect originals.','A co-owner who hasn’t consented.'],
+['Tax on your sale','Over 24 months held: 12.5% long-term tax without indexation.|Homes bought before 23 July 2024 may allow 20% with indexation for resident individuals and HUFs.|24 months or less: slab rates.','Ask a chartered accountant about exemptions.'],
+['TDS and payment','At ₹50 lakh or more, the buyer deducts 1% of price or stamp duty value, whichever is higher.|This is for resident sellers. NRI sales differ.|Take payment through a bank.','Handing over before full payment.']],
+Renting:[
+['Rent agreement','Write down rent, deposit, duration and notice.|Leases over one year must be registered.|Pay the stamp duty due.','Verbal deals.'],
+['Rights','The 1997 Premises Tenancy Act doesn’t cover all tenancies. Higher rents are excluded (over ₹10,000 a month for commercial premises; homes have their own cap).|Eviction needs due process.|Ask for rent receipts.','Assuming the Act protects you. Ask a lawyer.'],
+['Deposit and exit','Record refund conditions.|Photograph the flat on move-in.|Give written notice.','No clause on repairs or increases.']],
+Finance:[
+['Home loan basics','EMI depends on amount, rate and tenure.|Plan your down payment.|Floating-rate loans to individuals carry no prepayment charge.','Bundled insurance and fees.'],
+['Total cost','Add stamp duty and registration.|Under-construction flats attract GST.|Budget for legal and moving costs.','Treating the quoted price as final.'],
+['Tax and credit','Most home loan deductions need the old tax regime.|A good credit score helps your rate.|A bank’s check doesn’t replace yours.','Not comparing tax regimes.']]};
+let tab='Buying',i=0,done=new Set(store.get('hc-done')||[]);
+function learn(){
+ const L=P[tab],l=L[i],k=tab+i;
+ $('prog').textContent=done.size+' of 12 lessons complete';
+ $('tabs').innerHTML=Object.keys(P).map(t=>`<button data-t="${t}" aria-pressed="${t==tab}">${t}</button>`).join('');
+ $('list').innerHTML=L.map((x,n)=>`<button data-n="${n}" aria-pressed="${n==i}">${done.has(tab+n)?'✓ ':''}${x[0]}</button>`).join('');
+ $('les').innerHTML=`<h3 style="margin-top:0">${l[0]}</h3><ul>${l[1].split('|').map(x=>`<li>${x}</li>`).join('')}</ul><p class="note"><b>Watch out:</b> ${l[2]}</p><button id="mk">${done.has(k)?'Completed (undo)':'Mark complete'}</button>`;
+ $('mk').onclick=()=>{done.has(k)?done.delete(k):done.add(k);store.set('hc-done',[...done]);learn()};
+}
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;i=0;learn()}};
+$('list').onclick=e=>{const n=e.target.dataset.n;if(n){i=+n;learn()}};
+const v=id=>Math.max(0,+$(id).value||0),m=x=>'₹'+Math.round(x).toLocaleString('en-IN'),row=(a,b)=>`<div class="r"><span>${a}</span><b>${b}</b></div>`;
+function calc(e){
+ const p=v('pr');if(!e||e.target.id=='pr')$('sd').value=p>1e7?7:6;
+ const s=p*v('sd')/100,r=p*v('rg')/100,L=v('ln'),q=v('ir')/1200,t=v('yr')*12,em=t?(q?L*q/(1-Math.pow(1+q,-t)):L/t):0;
+ $('o1').innerHTML=row('Stamp duty',m(s))+row('Registration',m(r))+row('Total',m(p+s+r));
+ $('o2').innerHTML=row('Monthly EMI',m(em))+row('Total interest',m(t?em*t-L:0));
+}
+$('calc').oninput=calc;
+const th=store.get('hc-theme');if(th)document.documentElement.dataset.theme=th;
+$('th').onclick=()=>{const r=document.documentElement,n=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark';r.dataset.theme=n;store.set('hc-theme',n)};
+learn();calc();
+</script></body></html>
