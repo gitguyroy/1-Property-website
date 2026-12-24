@@ -97,7 +97,7 @@ input,select,textarea{@apply rounded-xl}
 
 <section id="learn"><div class="w"><h2>Learn before you sign</h2><p id="prog"></p><div class="pick" id="tabs"></div><div class="two"><div id="list"></div><article class="box" id="les"></article></div></div></section>
 
-<section id="calc"><div class="w"><h2>Estimate your costs</h2><p>Rates can change. Confirm them at wbregistration.gov.in.</p><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
+<section id="calc"><div class="w"><h2>Estimate your costs</h2><p>Rates can change. Confirm them at <a class="underline font-semibold" href="https://wbregistration.gov.in" target="_blank" rel="noopener">wbregistration.gov.in ↗</a>.</p><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
 <div class="box"><h3 style="margin-top:0">Buying costs</h3><label>Property value (₹)<input id="pr" type="number" min="0" value="6000000"></label><div class="g"><label>Stamp duty %<input id="sd" type="number" min="0" step="0.5"></label><label>Registration %<input id="rg" type="number" min="0" step="0.5" value="1"></label></div><div id="o1"></div><p>Stamp duty fills in the urban rate: 6% up to ₹1 crore, 7% above. Edit it for rural areas.</p></div>
 <div class="box"><h3 style="margin-top:0">Home loan EMI</h3><label>Loan amount (₹)<input id="ln" type="number" min="0" value="4500000"></label><div class="g"><label>Example rate %<input id="ir" type="number" min="0" step="0.1" value="8.5"></label><label>Years<input id="yr" type="number" min="1" value="20"></label></div><div id="o2"></div></div></div></div></section>
 
@@ -145,20 +145,22 @@ Selling:[
 ['Tax on your sale','Over 24 months held: 12.5% long-term tax without indexation.|Homes bought before 23 July 2024 may allow 20% with indexation for resident individuals and HUFs.|24 months or less: slab rates.','Ask a chartered accountant about exemptions.'],
 ['TDS and payment','At ₹50 lakh or more, the buyer deducts 1% of price or stamp duty value, whichever is higher.|This is for resident sellers. NRI sales differ.|Take payment through a bank.','Handing over before full payment.']],
 Renting:[
-['Rent agreement','Write down rent, deposit, duration and notice.|Leases over one year must be registered.|Pay the stamp duty due.','Verbal deals.'],
+['Rent agreement','Write down rent, deposit, duration and notice.|Leases over one year must be registered.*|Pay the stamp duty due, even on an 11-month agreement.|*Registration is compulsory only for leases over one year (or year-to-year leases). The agreement decides who pays the stamp duty: often the tenant, or both share it.','Verbal deals.'],
 ['Rights','The 1997 Premises Tenancy Act doesn’t cover all tenancies. Higher rents are excluded (over ₹10,000 a month for commercial premises; homes have their own cap).|Eviction needs due process.|Ask for rent receipts.','Assuming the Act protects you. Ask a lawyer.'],
 ['Deposit and exit','Record refund conditions.|Photograph the flat on move-in.|Give written notice.','No clause on repairs or increases.']],
 Finance:[
 ['Home loan basics','EMI depends on amount, rate and tenure.|Plan your down payment.|Floating-rate loans to individuals carry no prepayment charge.','Bundled insurance and fees.'],
 ['Total cost','Add stamp duty and registration.|Under-construction flats attract GST.|Budget for legal and moving costs.','Treating the quoted price as final.'],
 ['Tax and credit','Most home loan deductions need the old tax regime.|A good credit score helps your rate.|A bank’s check doesn’t replace yours.','Not comparing tax regimes.']]};
+const A=(u,t)=>`<a class="underline font-semibold" href="https://${u}" target="_blank" rel="noopener">${t} ↗</a>`;
+const link=s=>s.replace(/WBRERA|RERA number|encumbrance search|land records|register the sale deed|must be registered|stamp duty/gi,t=>A(/rera/i.test(t)?'rera.wb.gov.in':/land/i.test(t)?'banglarbhumi.gov.in':'wbregistration.gov.in',t));
 let tab='Buying',i=0,done=new Set(store.get('hc-done')||[]);
 function learn(){
  const L=P[tab],l=L[i],k=tab+i;
  $('prog').textContent=done.size+' of 12 lessons complete';
  $('tabs').innerHTML=Object.keys(P).map(t=>`<button data-t="${t}" aria-pressed="${t==tab}">${t}</button>`).join('');
  $('list').innerHTML=L.map((x,n)=>`<button data-n="${n}" aria-pressed="${n==i}">${done.has(tab+n)?'✓ ':''}${x[0]}</button>`).join('');
- $('les').innerHTML=`<h3 style="margin-top:0">${l[0]}</h3><ul>${l[1].split('|').map(x=>`<li>${x}</li>`).join('')}</ul><p class="note"><b>Watch out:</b> ${l[2]}</p><button id="mk">${done.has(k)?'Completed (undo)':'Mark complete'}</button>`;
+ $('les').innerHTML=`<h3 style="margin-top:0">${l[0]}</h3><ul>${l[1].split('|').map(x=>`<li>${link(x)}</li>`).join('')}</ul><p class="note"><b>Watch out:</b> ${link(l[2])}</p><button id="mk">${done.has(k)?'Completed (undo)':'Mark complete'}</button>`;
  $('mk').onclick=()=>{done.has(k)?done.delete(k):done.add(k);store.set('hc-done',[...done]);learn()};
 }
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;i=0;learn()}};
